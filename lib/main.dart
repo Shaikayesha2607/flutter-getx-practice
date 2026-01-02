@@ -3,50 +3,41 @@ import 'package:get/get.dart';
 import 'package:practice/next_page.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp( MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+   MyApp({super.key});
 
   // This widget is the root of your application.
+  var count =0.obs;
+  //final count =Rx<int>(0)
+   // final count = RxInt(0)
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
       home:Scaffold(
         appBar: AppBar(
-          title: Text('Getx- unnamed routing'),
+          title: Text('Getx- obx example'),
+          centerTitle: true,
         ),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
              crossAxisAlignment: CrossAxisAlignment.center,
              children: [
-              InkWell(
-              onTap: (){
-                Get.offAll(NextPage());
-
-                // Get.off(NextPage());
-                // route gets replaced and we cant go back
-                },
-                // onTap: ()async  {
-                //   var a = await Get.to(()=> NextPage());
-                //   print(a);
-
-                  // Get.to(()=> NextPage(), arguments:"this is a main page data");
-
-                  // Get.to(()=> NextPage(),
-                  // duration: Duration(seconds: 3),
-                  // curve: Curves.bounceInOut,
-                  // transition:Transition.zoom);
-                //},
-                child: Container(
-                  color: Colors.red,
-                  width: 100,
-                  height: 100,
-                ),
-              ),
-              Text('Navigate to next Button')
+               Obx(()=>
+                  Text(
+                   "$count",
+                   style: TextStyle(fontSize: 30),
+                 ),
+               ),
+              ElevatedButton(onPressed: (){
+                count++;
+              },style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue,
+                foregroundColor: Colors.white
+              ), child: Text('click'))
             ],
           ),
         ),
